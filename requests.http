@@ -76,3 +76,23 @@ DELETE http://localhost:8080/clients/1
 
 ### 12. Audit après suppression -> 2 comptes audités de moins
 GET http://localhost:8080/agences/AG001/audit
+
+### 13. Simulation crédit immobilier 200 000 € sur 20 ans
+POST http://localhost:8080/simulations/credit
+Content-Type: application/json
+
+{
+  "type": "IMMOBILIER",
+  "montant": 200000,
+  "dureeMois": 240
+}
+
+### 14. Durée trop longue pour un crédit conso -> 422
+POST http://localhost:8080/simulations/credit
+Content-Type: application/json
+
+{
+  "type": "CONSOMMATION",
+  "montant": 10000,
+  "dureeMois": 120
+}
