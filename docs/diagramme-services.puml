@@ -1,0 +1,26 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class ConseillerService {
+  + creerClient(...) : Client
+  + lireClient(id : int) : Client
+  + modifierClient(client : Client)
+  + supprimerClient(id : int)
+  + virement(source : Compte, dest : Compte, montant : double)
+  + simulerCreditConso(montant : double, duree : int) : double
+  + simulerCreditImmo(montant : double, duree : int) : double
+}
+
+class AuditService {
+  + auditer(agence : Agence) : List<Compte>
+}
+
+class Client
+class Compte
+class Agence
+
+ConseillerService ..> Client
+ConseillerService ..> Compte
+AuditService ..> Agence
+AuditService ..> Compte
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+actor Conseiller
+actor Gerant as "Gérant"
+
+rectangle ProxiBanqueSI {
+  usecase "Créer un client" as UC1
+  usecase "Modifier un client" as UC2
+  usecase "Consulter un client" as UC3
+  usecase "Supprimer un client" as UC4
+  usecase "Effectuer un virement" as UC5
+  usecase "Simuler un crédit consommation" as UC6
+  usecase "Simuler un crédit immobilier" as UC7
+  usecase "Auditer l'agence" as UC8
+}
+
+Conseiller --> UC1
+Conseiller --> UC2
+Conseiller --> UC3
+Conseiller --> UC4
+Conseiller --> UC5
+Conseiller --> UC6
+Conseiller --> UC7
+Gerant --> UC8
+@enduml

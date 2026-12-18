@@ -1,0 +1,85 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 120
+skinparam ranksep 80
+
+abstract class Personne {
+  - nom : String
+  - prenom : String
+}
+
+class Agence {
+  - numero : String
+  - dateCreation : LocalDate
+}
+
+class Gerant
+class Conseiller {
+  + {static} MAX_CLIENTS : int = 10
+}
+
+class Client {
+  - id : int
+  - adresse : String
+  - codePostal : String
+  - ville : String
+  - telephone : String
+  - type : TypeClient
+}
+
+abstract class Compte {
+  - numero : String
+  - solde : double
+  - dateOuverture : LocalDate
+  + debiter(montant : double)
+  + crediter(montant : double)
+}
+
+class CompteCourant {
+  - decouvertAutorise : double = 1000
+}
+
+class CompteEpargne {
+  - taux : double = 0.03
+}
+
+class CarteBancaire {
+  - numero : String
+  - type : TypeCarte
+  - active : boolean
+  + desactiver()
+}
+
+enum TypeCarte {
+  VISA_ELECTRON
+  VISA_PREMIER
+}
+
+enum TypeClient {
+  PARTICULIER
+  ENTREPRISE
+}
+
+' Ligne du milieu : hiérarchie de l'agence
+Agence "1" -right- "1" Gerant
+Gerant "1" -right- "0..*" Conseiller
+Conseiller "1" -right- "0..10" Client
+
+' Héritage Personne
+Gerant -up-|> Personne
+Conseiller -up-|> Personne
+Client -up-|> Personne
+
+' Comptes (composition) et cartes (agrégation)
+Client "1" *-down- "0..1" CompteCourant
+Client "1" *-down- "0..1" CompteEpargne
+Client "1" o-down- "0..*" CarteBancaire
+
+CompteCourant -down-|> Compte
+CompteEpargne -down-|> Compte
+
+' Enums placés à côté, sans flèche
+TypeClient -[hidden]down- Client
+CarteBancaire -[hidden]down- TypeCarte
+@enduml
