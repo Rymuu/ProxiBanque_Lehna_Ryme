@@ -32,11 +32,24 @@ Les diagrammes sont dans `docs/` (PlantUML) :
 ### Choix de modélisation
 
 - **Le client n'est pas un acteur** : il n'utilise pas le SI, c'est le conseiller qui agit pour lui.
-- **Le gérant réalise l'audit** : le sujet ne précise pas l'acteur, le gérant est responsable de son agence.
 - **Client ◆ Compte (composition)** : supprimer un client supprime ses comptes.
 - **Client ◇ CarteBancaire (agrégation)** : supprimer un client désactive ses cartes sans les supprimer.
 - **`Personne` et `Compte` sont abstraits** : on ne crée jamais une personne ou un compte « générique ».
 - **`TypeClient` (PARTICULIER / ENTREPRISE)** ajouté : nécessaire pour appliquer les seuils d'audit.
+
+## Décisions et hypothèses
+
+Points que le sujet laisse ouverts, et choix retenus :
+
+| Question | Choix | Justification |
+|---|---|---|
+| Ouvrir un compte à la création du client ? | Non, ouverture séparée (`POST /clients/{id}/comptes`) | Le sujet dit qu'un client *peut* disposer d'un compte : il peut n'en avoir aucun |
+| La carte appartient au client ou au compte ? | Au client | Le sujet parle des cartes proposées « à ses clients » et de « ses cartes » |
+| Suppression physique ou logique ? | Physique pour les comptes, désactivation pour les cartes | Lecture littérale du sujet : « suppression de tous les comptes », « désactivation de ses cartes » |
+| Virement entre quels comptes ? | Entre deux comptes quelconques de la banque | Le sujet dit « de compte à compte » sans restriction |
+| Qui réalise l'audit ? | Le gérant | Non précisé par le sujet ; le gérant est responsable de son agence |
+| Combien d'agences ? | Le modèle en gère plusieurs, la démo en contient une | Suffisant pour démontrer l'audit par agence |
+| Taux de crédit ? | Valeurs d'exemple (5 % conso, 3,5 % immo) | Non fournis par le sujet, centralisés dans l'enum `TypeCredit` |
 
 ## Architecture
 
@@ -75,9 +88,7 @@ config      → données de démo
 - **Découvert** : compte courant autorisé jusqu'à -1 000 €, compte épargne sans découvert.
   Règle portée par l'entité (`montantDisponible()` polymorphe), pas par le service.
 - **Simulation de crédit** : mensualité constante `M = C × t / (1 − (1 + t)^−n)`
-  avec `t` = taux annuel / 12 et `n` = durée en mois. Taux et durées maximales par type
-  de crédit définis dans l'enum `TypeCredit` (valeurs d'exemple : 5 % / 84 mois en
-  consommation, 3,5 % / 300 mois en immobilier).
+  avec `t` = taux annuel / 12 et `n` = durée en mois, durée maximale par type de crédit.
 - **Audit** : signale les comptes de particuliers débiteurs de plus de 5 000 € et
   d'entreprises de plus de 50 000 €. Chaque anomalie indique le **conseiller responsable**
   pour qu'il puisse agir directement.
