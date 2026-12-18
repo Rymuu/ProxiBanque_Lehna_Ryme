@@ -1,26 +1,42 @@
 @startuml
 skinparam classAttributeIconSize 0
 
-class ConseillerService {
-  + creerClient(...) : Client
-  + lireClient(id : int) : Client
-  + modifierClient(client : Client)
-  + supprimerClient(id : int)
-  + virement(source : Compte, dest : Compte, montant : double)
-  + simulerCreditConso(montant : double, duree : int) : double
-  + simulerCreditImmo(montant : double, duree : int) : double
+interface ClientService {
+  + lister() : List<ClientDto>
+  + lire(id : Long) : ClientDto
+  + creer(dto : ClientCreateDto) : ClientDto
+  + modifier(id : Long, dto : ClientUpdateDto) : ClientDto
+  + supprimer(id : Long)
 }
 
-class AuditService {
-  + auditer(agence : Agence) : List<Compte>
+interface VirementService {
+  + virement(source : String, destination : String, montant : double)
 }
+
+interface SimulationCreditService {
+  + simuler(demande : SimulationCreditDto) : ResultatSimulationDto
+}
+
+interface AuditService {
+  + auditer(numeroAgence : String) : AuditDto
+}
+
+class ClientServiceImpl
+class VirementServiceImpl
+class SimulationCreditServiceImpl
+class AuditServiceImpl
+
+ClientService <|.. ClientServiceImpl
+VirementService <|.. VirementServiceImpl
+SimulationCreditService <|.. SimulationCreditServiceImpl
+AuditService <|.. AuditServiceImpl
 
 class Client
 class Compte
 class Agence
 
-ConseillerService ..> Client
-ConseillerService ..> Compte
-AuditService ..> Agence
-AuditService ..> Compte
+ClientServiceImpl ..> Client
+VirementServiceImpl ..> Compte
+AuditServiceImpl ..> Agence
+AuditServiceImpl ..> Compte
 @enduml
