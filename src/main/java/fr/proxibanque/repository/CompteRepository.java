@@ -7,4 +7,5 @@ import java.util.Optional;
 
 public interface CompteRepository extends JpaRepository<Compte, Long> {
     Optional<Compte> findByNumero(String numero);
+    boolean existsByNumero(String numero);
 }

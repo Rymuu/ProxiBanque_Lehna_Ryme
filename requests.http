@@ -96,3 +96,36 @@ Content-Type: application/json
   "montant": 10000,
   "dureeMois": 120
 }
+
+### 15. Comptes de Marie (client 2) -> 1 compte courant
+GET http://localhost:8080/clients/2/comptes
+
+### 16. Ouvrir un compte épargne pour Marie -> 201
+POST http://localhost:8080/clients/2/comptes
+Content-Type: application/json
+
+{
+  "type": "EPARGNE",
+  "numero": "CE002",
+  "soldeInitial": 300
+}
+
+### 17. Deuxième compte courant pour Marie -> 422 (un seul autorisé)
+POST http://localhost:8080/clients/2/comptes
+Content-Type: application/json
+
+{
+  "type": "COURANT",
+  "numero": "CC099",
+  "soldeInitial": 0
+}
+
+### 18. Numéro de compte déjà utilisé -> 422
+POST http://localhost:8080/clients/2/comptes
+Content-Type: application/json
+
+{
+  "type": "EPARGNE",
+  "numero": "CC001",
+  "soldeInitial": 0
+}

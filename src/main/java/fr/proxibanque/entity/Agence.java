@@ -1,6 +1,7 @@
 package fr.proxibanque.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -17,6 +18,8 @@ public class Agence {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Sujet : numéro d'identification de 5 caractères alphanumériques
+    @Pattern(regexp = "[A-Za-z0-9]{5}", message = "Le numéro d'agence doit contenir 5 caractères alphanumériques")
     @Column(length = 5, unique = true, nullable = false)
     private String numero;
 
