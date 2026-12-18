@@ -1,6 +1,8 @@
 package fr.proxibanque.controller;
 
 import fr.proxibanque.exception.RessourceIntrouvableException;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.validation.FieldError;
@@ -12,6 +14,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+// Priorité maximale : passe avant le gestionnaire ProblemDetail intégré à Spring
+@Order(Ordered.HIGHEST_PRECEDENCE)
 @RestControllerAdvice
 public class ControllerExceptionHandler {
 
@@ -26,7 +30,7 @@ public class ControllerExceptionHandler {
                         (m1, m2) -> m1));
     }
 
-    // Compte / client introuvable
+    // Compte / client / agence introuvable
     @ExceptionHandler(RessourceIntrouvableException.class)
     ProblemDetail handleNotFound(RessourceIntrouvableException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());

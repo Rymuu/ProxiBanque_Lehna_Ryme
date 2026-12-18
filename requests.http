@@ -1,0 +1,78 @@
+### 1. Lister les clients (3 clients de démo)
+GET http://localhost:8080/clients
+
+### 2. Lire un client
+GET http://localhost:8080/clients/1
+
+### 3. Client inexistant -> 404
+GET http://localhost:8080/clients/99
+
+### 4. Créer un client -> 201 + header Location
+POST http://localhost:8080/clients
+Content-Type: application/json
+
+{
+  "nom": "Petit",
+  "prenom": "Lucie",
+  "adresse": "3 avenue Foch",
+  "codePostal": "77000",
+  "ville": "Melun",
+  "telephone": "0611223344",
+  "type": "PARTICULIER",
+  "conseillerId": 1
+}
+
+### 5. Création invalide -> 400 avec le détail des champs
+POST http://localhost:8080/clients
+Content-Type: application/json
+
+{
+  "prenom": "SansNom"
+}
+
+### 6. Modifier partiellement un client (PATCH)
+PATCH http://localhost:8080/clients/1
+Content-Type: application/json
+
+{
+  "telephone": "0799887766"
+}
+
+### 7. Virement valide -> 204
+POST http://localhost:8080/virements
+Content-Type: application/json
+
+{
+  "compteSource": "CC001",
+  "compteDestination": "CE001",
+  "montant": 500
+}
+
+### 8. Virement au-delà du découvert autorisé -> 422
+POST http://localhost:8080/virements
+Content-Type: application/json
+
+{
+  "compteSource": "CC001",
+  "compteDestination": "CE001",
+  "montant": 5000
+}
+
+### 9. Virement vers le même compte -> 422
+POST http://localhost:8080/virements
+Content-Type: application/json
+
+{
+  "compteSource": "CC001",
+  "compteDestination": "CC001",
+  "montant": 10
+}
+
+### 10. Audit de l'agence -> 2 anomalies (Marie et la boulangerie)
+GET http://localhost:8080/agences/AG001/audit
+
+### 11. Supprimer un client -> 204 (comptes supprimés, carte désactivée)
+DELETE http://localhost:8080/clients/1
+
+### 12. Audit après suppression -> 2 comptes audités de moins
+GET http://localhost:8080/agences/AG001/audit
