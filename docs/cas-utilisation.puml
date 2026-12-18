@@ -8,6 +8,8 @@ rectangle ProxiBanqueSI {
   usecase "Modifier un client" as UC2
   usecase "Consulter un client" as UC3
   usecase "Supprimer un client" as UC4
+  usecase "Ouvrir un compte" as UC9
+  usecase "Consulter les comptes d'un client" as UC10
   usecase "Effectuer un virement" as UC5
   usecase "Simuler un crédit consommation" as UC6
   usecase "Simuler un crédit immobilier" as UC7
@@ -18,6 +20,8 @@ Conseiller --> UC1
 Conseiller --> UC2
 Conseiller --> UC3
 Conseiller --> UC4
+Conseiller --> UC9
+Conseiller --> UC10
 Conseiller --> UC5
 Conseiller --> UC6
 Conseiller --> UC7

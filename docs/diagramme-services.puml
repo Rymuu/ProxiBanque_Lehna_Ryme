@@ -9,6 +9,11 @@ interface ClientService {
   + supprimer(id : Long)
 }
 
+interface CompteService {
+  + ouvrir(clientId : Long, dto : OuvertureCompteDto) : CompteDto
+  + lister(clientId : Long) : List<CompteDto>
+}
+
 interface VirementService {
   + virement(source : String, destination : String, montant : double)
 }
@@ -22,11 +27,13 @@ interface AuditService {
 }
 
 class ClientServiceImpl
+class CompteServiceImpl
 class VirementServiceImpl
 class SimulationCreditServiceImpl
 class AuditServiceImpl
 
 ClientService <|.. ClientServiceImpl
+CompteService <|.. CompteServiceImpl
 VirementService <|.. VirementServiceImpl
 SimulationCreditService <|.. SimulationCreditServiceImpl
 AuditService <|.. AuditServiceImpl
@@ -36,6 +43,8 @@ class Compte
 class Agence
 
 ClientServiceImpl ..> Client
+CompteServiceImpl ..> Client
+CompteServiceImpl ..> Compte
 VirementServiceImpl ..> Compte
 AuditServiceImpl ..> Agence
 AuditServiceImpl ..> Compte
